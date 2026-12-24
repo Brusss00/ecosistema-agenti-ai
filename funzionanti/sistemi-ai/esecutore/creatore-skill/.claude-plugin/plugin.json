@@ -1,0 +1,8 @@
+{
+  "name": "creatore-skill",
+  "version": "0.2.3",
+  "description": "Crea o migliora skill per Claude nella libreria ecosistema-agenti-ai: progetta, scrive, prova e documenta. Usalo quando si vuole una nuova skill o correggerne una esistente.",
+  "author": {
+    "name": "Ecosistema agenti AI"
+  }
+}

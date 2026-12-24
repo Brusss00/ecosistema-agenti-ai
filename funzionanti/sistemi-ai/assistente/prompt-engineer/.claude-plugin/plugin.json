@@ -1,0 +1,8 @@
+{
+  "name": "prompt-engineer",
+  "version": "0.5.5",
+  "description": "Scrive e migliora prompt e testi, prepara risposte con il contesto del progetto e fa da tramite con gli altri agenti riducendo i questionari a poche domande. Chiamalo con la richiesta originale.",
+  "author": {
+    "name": "Ecosistema agenti AI"
+  }
+}

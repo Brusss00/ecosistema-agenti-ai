@@ -1,0 +1,24 @@
+{
+  "stati": {
+    "prototipi": "In sviluppo: non distribuito agli altri dispositivi",
+    "funzionanti": "Test superati: distribuito tramite il marketplace del repository",
+    "archiviati": "Non più in uso, conservato per consultazione",
+    "DEPRECATED": "Sostituito da un altro pacchetto: non usarlo, conservato per consultazione"
+  },
+  "ambiti": {
+    "sistemi-ai": "Agenti, skill, prompt e automazioni",
+    "sviluppo-software": "App, siti, script, database",
+    "design": "UX/UI, identità visiva, prototipi",
+    "ricerca": "Ricerche, confronti, analisi di fonti e dati",
+    "contenuti": "Testi, documenti, presentazioni",
+    "organizzazione": "Pianificazione, promemoria, gestione dei progetti"
+  },
+  "ruoli": {
+    "architetto": "Progetta soluzioni e prende decisioni di struttura",
+    "esecutore": "Produce o modifica il risultato concreto",
+    "revisore": "Controlla il lavoro e segnala problemi, senza modificarlo",
+    "ricercatore": "Raccoglie e verifica informazioni",
+    "assistente": "Affianca nel dialogo, pianifica e tiene traccia",
+    "orchestratore": "Coordina altri agenti"
+  }
+}

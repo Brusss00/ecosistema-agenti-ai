@@ -1,0 +1,5 @@
+{
+  "approvata": {
+    "esempi_visivi/app.html": "<!doctype html>\n<html lang=\"it\"><head><meta charset=\"utf-8\"><title>Anteprima app (materiale di prova, approvata)</title>\n<style>:root{--principale:#1F3D2B}h1{color:var(--principale)}</style></head>\n<body><section class=\"schermata\"><h1>Lezioni di ceramica</h1><p>Bozza di direzione</p></section></body></html>\n"
+  }
+}

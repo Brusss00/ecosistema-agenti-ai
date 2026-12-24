@@ -1,0 +1,8 @@
+{
+  "name": "ricercatore",
+  "version": "0.1.7",
+  "description": "Ricercatore web: ricerche approfondite su più fonti con verifica incrociata e report in italiano con citazioni. Per confronti e stato dell'arte; non per domande semplici.",
+  "author": {
+    "name": "Ecosistema agenti AI"
+  }
+}

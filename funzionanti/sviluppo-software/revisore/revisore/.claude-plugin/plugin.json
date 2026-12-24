@@ -1,0 +1,8 @@
+{
+  "name": "revisore",
+  "version": "0.1.2",
+  "description": "Revisore di codice in sola lettura: controlla il codice scritto da altri prima della consegna e segnala bug, falle di sicurezza e requisiti mancati, con file e riga. Non corregge.",
+  "author": {
+    "name": "Ecosistema agenti AI"
+  }
+}

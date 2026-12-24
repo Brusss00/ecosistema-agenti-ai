@@ -1,0 +1,19 @@
+# Segreti e configurazioni locali
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+credentials*.json
+.claude/settings.local.json
+.claude/worktrees/
+
+# File temporanei
+__pycache__/
+*.pyc
+*.zip
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store

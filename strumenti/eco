@@ -1,0 +1,20 @@
+#!/bin/sh
+# Avvio di eco.py su macOS e Linux (e Git Bash). Funziona anche tramite un collegamento simbolico.
+file=$0
+while [ -L "$file" ]; do
+  collegato=$(readlink "$file")
+  case $collegato in
+    /*) file=$collegato ;;
+    *) file=$(dirname "$file")/$collegato ;;
+  esac
+done
+cartella=$(cd "$(dirname "$file")" && pwd) || exit 1
+
+for python in python3 python; do
+  if "$python" -c 'import sys; sys.exit(sys.version_info < (3, 9))' >/dev/null 2>&1; then
+    exec "$python" "$cartella/eco.py" "$@"
+  fi
+done
+echo "Errore: serve Python 3.9 o successivo e non l'ho trovato." >&2
+echo "Scaricalo da https://www.python.org/downloads/ , apri un terminale nuovo e riprova." >&2
+exit 1

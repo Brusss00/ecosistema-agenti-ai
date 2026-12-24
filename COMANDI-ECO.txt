@@ -1,0 +1,160 @@
+COMANDI DI ECO (libreria ecosistema-agenti-ai)
+
+COME SI SCRIVONO
+  eco <comando>
+      da qualsiasi cartella, se la cartella "strumenti" è nel PATH
+  python strumenti/eco.py <comando>
+      sempre valido, dalla cartella ecosistema-agenti-ai
+      (su macOS e Linux: python3 strumenti/eco.py <comando>)
+
+  Non scrivere i segni < >: indicano una parte da sostituire.
+  Le parti tra [ ] sono facoltative.
+
+
+I PIÙ USATI
+  eco                              menu con tutti gli agenti
+  eco chat project-director        avvia il director, che sceglie gli agenti
+  eco list                         elenco degli agenti
+  eco verifica                     controllo della libreria
+
+
+1. USARE GLI AGENTI
+
+eco
+  Apre il menu. Scrivi il numero per conversare, i e il numero per i dettagli
+  (es. i2), q per uscire.
+
+eco list
+  Elenca gli agenti con nome, versione, stato e percorso.
+
+eco info <nome>
+  Dettagli di un agente: modello, strumenti, stato, copie installate, garanzie.
+  Esempio: eco info creatore-agenti
+
+eco chat <nome> [opzioni]
+  Apre una conversazione con l'agente, senza installarlo.
+  Lavora nella cartella in cui ti trovi: apri prima il terminale nel progetto.
+  Mostra cosa sta per avviare e chiede sempre conferma: s per partire, n per no.
+  La conversazione consuma il tuo utilizzo di Claude.
+  Gli agenti in archiviati e DEPRECATED non si avviano.
+
+  Opzioni:
+    --con <nome1,nome2>   carica anche altri agenti (virgole senza spazi)
+    --solo-comando        mostra cosa partirebbe, senza avviarlo
+    --usa-repo            serve solo negli script, dove nessuno può rispondere:
+                          usa la copia della libreria se Claude Code ha già
+                          un agente con lo stesso nome
+
+  Esempi:
+    eco chat project-director
+    eco chat full-stack-developer --con art-director
+    eco chat project-director --solo-comando
+
+  Con project-director si caricano da soli i funzionanti e i prototipi già
+  provati (esito PARZIALE o SUPERATO). --con serve solo per gli altri.
+
+
+2. CONTROLLARE LA LIBRERIA
+
+eco verifica
+  Controlla struttura, test dei funzionanti, catalogo e presenza di password
+  o chiavi. Non modifica nulla. Da lanciare prima di ogni commit.
+
+eco garanzie <nome> [--impostazioni <file settings.json>]
+  Mostra cosa può fare un agente secondo la sua configurazione: modificare
+  file, eseguire comandi, usare la rete, leggere file. Non modifica nulla.
+  Con --impostazioni considera anche i divieti scritti in quel file.
+  Esempio: eco garanzie full-stack-developer
+
+eco prova <nome> [opzioni]
+  Esegue i casi di prova di un agente su una copia temporanea della libreria
+  e scrive il report test/PRESTAZIONI.md: accuratezza, affidabilità, velocità,
+  token, costi e confronto con le prove precedenti. Consuma il tuo utilizzo di Claude:
+  mostra i casi e chiede conferma prima di partire.
+  Senza opzioni esegue la serie breve (3 casi), con un tetto di 1,50 $.
+
+  Opzioni:
+    --solo-piano          mostra i casi senza eseguirli (gratis)
+    --casi <a,b>          solo questi casi
+    --tutti               tutti i casi eseguibili
+    --ripetizioni <n>     ripete ogni caso: con 3 misura anche l'affidabilità
+    --tetto <dollari>     spesa massima, es. --tetto 5
+    --modello <nome>      confronta un altro modello
+    --senza-giudice       solo i controlli gratuiti sull'esito
+    --si                  non chiede conferma
+
+  Esempi:
+    eco prova prompt-engineer --solo-piano
+    eco prova prompt-engineer
+    eco prova prompt-engineer --ripetizioni 3 --tetto 5
+
+eco prestazioni [nome]
+  Senza nome: tabella con le misure di tutti gli agenti provati.
+  Con il nome: report completo di un agente. Non spende nulla.
+  Esempio: eco prestazioni prompt-engineer
+
+
+3. MODIFICARE LA LIBRERIA (questi comandi cambiano i file)
+
+eco catalogo
+  Rigenera CATALOGO.md e marketplace.json. Lancialo dopo aver cambiato a mano
+  versione, descrizione o esito dei test di un agente.
+
+eco nuovo <nome> --ambito <ambito> --ruolo <ruolo> --tipo <tipo> --descrizione "<testo>"
+  Crea lo scheletro di un prototipo, da completare. Tutte le opzioni sono
+  obbligatorie. Di solito conviene chiederlo a creatore-agenti.
+
+    nome          minuscole, numeri e trattini, massimo 64 caratteri
+    ambito        sistemi-ai, sviluppo-software, design, ricerca, contenuti,
+                  organizzazione
+    ruolo         architetto, esecutore, revisore, ricercatore, assistente,
+                  orchestratore
+    tipo          agente, skill, entrambi
+    descrizione   massimo 200 caratteri, tra virgolette
+
+  Esempio (tutto su una riga):
+    eco nuovo revisore-testi --ambito contenuti --ruolo revisore --tipo agente --descrizione "Rivede i testi e segnala gli errori"
+
+eco sposta <nome> <stato> [--forza "motivo"]
+  Sposta un agente in un altro stato e aggiorna il catalogo.
+
+    prototipi     in sviluppo
+    funzionanti   promosso: richiede test con esito SUPERATO
+    archiviati    non più in uso
+    DEPRECATED    sostituito da un altro (scrivilo in maiuscolo)
+
+  --forza promuove a funzionanti anche senza test superati e registra il
+  motivo. Gli altri controlli restano attivi.
+
+  Attenzione: gli agenti in funzionanti sono quelli distribuiti dal
+  marketplace a chi installa la libreria.
+
+  Esempi:
+    eco sposta revisore-testi funzionanti
+    eco sposta revisore-testi archiviati
+
+
+4. AIUTO
+
+eco --help              elenco dei comandi
+eco <comando> --help    opzioni di un comando, es. eco chat --help
+
+
+SE "eco" NON VIENE RICONOSCIUTO
+  Aggiungi la cartella "strumenti" al PATH. Una volta sola, dal terminale aperto
+  nella cartella ecosistema-agenti-ai:
+
+  Windows (PowerShell)
+    [Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path','User') + ";$PWD\strumenti", 'User')
+
+  macOS
+    echo "export PATH=\"\$PATH:$PWD/strumenti\"" >> ~/.zshrc
+
+  Linux
+    echo "export PATH=\"\$PATH:$PWD/strumenti\"" >> ~/.bashrc
+
+  Poi chiudi e riapri il terminale. Se sposti la cartella, ripeti il comando.
+
+  Senza toccare il PATH, dalla cartella ecosistema-agenti-ai:
+    Windows          .\strumenti\eco.cmd list
+    macOS e Linux    sh strumenti/eco list

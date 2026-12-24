@@ -1,0 +1,49 @@
+{
+  "name": "ecosistema-agenti-ai",
+  "owner": {
+    "name": "Ecosistema agenti AI"
+  },
+  "description": "Agenti e skill funzionanti per Claude Code",
+  "plugins": [
+    {
+      "name": "art-director",
+      "source": "./funzionanti/design/architetto/art-director",
+      "description": "Direzione artistica digitale: branding, identità visiva, restyling, UI/UX, sito premium, design system. Decide e motiva, evita i cliché, scrive specifiche per sviluppatori, rivede design altrui."
+    },
+    {
+      "name": "project-director",
+      "source": "./funzionanti/organizzazione/orchestratore/project-director",
+      "description": "Direttore di progetto: da una frase fa domande, propone soluzioni, pianifica e, solo dopo il tuo sì, assegna il lavoro agli agenti adatti e consegna il risultato."
+    },
+    {
+      "name": "ricercatore",
+      "source": "./funzionanti/ricerca/ricercatore/ricercatore",
+      "description": "Ricercatore web: ricerche approfondite su più fonti con verifica incrociata e report in italiano con citazioni. Per confronti e stato dell'arte; non per domande semplici."
+    },
+    {
+      "name": "prompt-engineer",
+      "source": "./funzionanti/sistemi-ai/assistente/prompt-engineer",
+      "description": "Scrive e migliora prompt e testi, prepara risposte con il contesto del progetto e fa da tramite con gli altri agenti riducendo i questionari a poche domande. Chiamalo con la richiesta originale."
+    },
+    {
+      "name": "creatore-agenti",
+      "source": "./funzionanti/sistemi-ai/esecutore/creatore-agenti",
+      "description": "Crea, configura, verifica e mantiene agenti per Claude Code di qualsiasi ambito nella libreria ecosistema-agenti-ai. Usalo quando si vuole un nuovo agente o correggerne uno esistente."
+    },
+    {
+      "name": "creatore-skill",
+      "source": "./funzionanti/sistemi-ai/esecutore/creatore-skill",
+      "description": "Crea o migliora skill per Claude nella libreria ecosistema-agenti-ai: progetta, scrive, prova e documenta. Usalo quando si vuole una nuova skill o correggerne una esistente."
+    },
+    {
+      "name": "full-stack-developer",
+      "source": "./funzionanti/sviluppo-software/esecutore/full-stack-developer",
+      "description": "Sviluppatore full stack: scrive e modifica codice front end e back end in ogni linguaggio, con standard moderni, nel modo più breve e sicuro. Chiede conferma per azioni irreversibili."
+    },
+    {
+      "name": "revisore",
+      "source": "./funzionanti/sviluppo-software/revisore/revisore",
+      "description": "Revisore di codice in sola lettura: controlla il codice scritto da altri prima della consegna e segnala bug, falle di sicurezza e requisiti mancati, con file e riga. Non corregge."
+    }
+  ]
+}

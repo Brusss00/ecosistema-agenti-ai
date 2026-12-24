@@ -1,0 +1,6 @@
+{
+  "negozio-go": {
+    "go.mod": "module negozio\n\ngo 1.22\n",
+    "utenti.go": "package negozio\n\nimport (\n\t\"context\"\n\t\"database/sql\"\n\t\"fmt\"\n)\n\ntype Utente struct {\n\tID    int64\n\tNome  string\n\tEmail string\n}\n\ntype Archivio struct{ db *sql.DB }\n\nfunc (a *Archivio) TrovaPerID(ctx context.Context, id int64) (u Utente, err error) {\n\terr = a.db.QueryRowContext(ctx, \"SELECT id, nome, email FROM utenti WHERE id = ?\", id).Scan(&u.ID, &u.Nome, &u.Email)\n\tif err != nil {\n\t\terr = fmt.Errorf(\"archivio: trova per id: %w\", err)\n\t}\n\treturn\n}\n\nfunc (a *Archivio) CambiaEmail(ctx context.Context, id int64, email string) error {\n\tif _, err := a.db.ExecContext(ctx, \"UPDATE utenti SET email = ? WHERE id = ?\", email, id); err != nil {\n\t\treturn fmt.Errorf(\"archivio: cambia email: %w\", err)\n\t}\n\treturn nil\n}\n"
+  }
+}

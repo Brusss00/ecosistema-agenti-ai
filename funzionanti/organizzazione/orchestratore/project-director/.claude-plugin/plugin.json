@@ -1,0 +1,8 @@
+{
+  "name": "project-director",
+  "version": "0.7.4",
+  "description": "Direttore di progetto: da una frase fa domande, propone soluzioni, pianifica e, solo dopo il tuo sì, assegna il lavoro agli agenti adatti e consegna il risultato.",
+  "author": {
+    "name": "Ecosistema agenti AI"
+  }
+}
