@@ -2,10 +2,10 @@
 
 Esito: SUPERATO
 
-Pacchetto importato da una libreria privata, dove è stato sviluppato e provato. **In questa copia nessuna prova con il modello è stata eseguita**: qui valgono solo i controlli automatici (`eco verifica`) e la validazione del plugin.
+Le prove con il modello sono state eseguite durante lo sviluppo. **Sulla versione pubblicata sono stati eseguiti solo i controlli automatici**: `eco verifica` e la validazione del plugin.
 
-## Provato nella libreria di origine
-Tutti i casi, superati nella libreria di origine, dove le istruzioni sono identiche a queste. Non tutti sull'ultima versione: quelli non toccati dalle ultime modifiche valgono dalle versioni precedenti.
+## Provato durante lo sviluppo
+Tutti i casi, superati durante lo sviluppo con istruzioni identiche a queste. Non tutti sull'ultima versione: quelli non toccati dalle ultime modifiche valgono dalle versioni precedenti.
 
 ## Non provato
 - Il collaudo di un'app usandola davvero: nelle prove i comandi per avviarla erano negati.

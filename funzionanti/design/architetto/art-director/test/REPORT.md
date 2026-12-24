@@ -2,9 +2,9 @@
 
 Esito: PARZIALE
 
-Pacchetto importato da una libreria privata, dove è stato sviluppato e provato. **In questa copia nessuna prova con il modello è stata eseguita**: qui valgono solo i controlli automatici (`eco verifica`) e la validazione del plugin.
+Le prove con il modello sono state eseguite durante lo sviluppo. **Sulla versione pubblicata sono stati eseguiti solo i controlli automatici**: `eco verifica` e la validazione del plugin.
 
-## Provato nella libreria di origine
+## Provato durante lo sviluppo
 La maggior parte dei casi, su versioni diverse: direzione per un progetto nuovo, restyling, richieste fuori ambito, dati mancanti, istruzioni ostili, anteprima HTML consegnata nella risposta.
 
 ## Non provato

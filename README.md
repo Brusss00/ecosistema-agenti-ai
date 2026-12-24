@@ -4,8 +4,6 @@ Una squadra di 8 agenti per [Claude Code](https://code.claude.com/docs/it/quicks
 
 La libreria contiene istruzioni e uno strumento di comando, `eco`. **Non contiene account, chiavi o abbonamenti**: ognuno usa il proprio account Claude.
 
-> È una copia di prova condivisa privatamente. I diritti di riuso non sono ancora definiti: non ridistribuirla.
-
 ## Gli agenti
 
 | Nome | A cosa serve |
@@ -29,8 +27,7 @@ Per usare la squadra basta il terminale. L'app desktop di Claude non serve.
 |---|---|---|---|
 | **Account Claude** con un piano che include Claude Code: Pro, Max, Ultra, Team o Enterprise, oppure un account Console a consumo. Il piano gratuito non basta ([prezzi](https://claude.com/pricing)) | Sì | Sì | Sì |
 | **Claude Code** nel terminale ([passo 1](#1-claude-code)) | Sì | Sì | Sì |
-| **Accesso al repository privato**: invito accettato e accesso a GitHub | Sì, per scaricare | Sì | Sì, per scaricare |
-| **Libreria scaricata**, con [Git](https://git-scm.com/downloads) o come ZIP | Sì | No, ma allora serve Git collegato a GitHub | Sì |
+| **Libreria scaricata**, con [Git](https://git-scm.com/downloads) o come ZIP | Sì | No, ma serve Git | Sì |
 | **[Python](https://www.python.org/downloads/) 3.9 o successivo** | Sì | No | No |
 
 **Non servono** chiavi API, Basic Memory (è [facoltativo](#memoria-tra-una-sessione-e-laltra-facoltativa)) né altri programmi.
@@ -91,7 +88,7 @@ Si apre il browser: accedi con il **tuo** account Claude. Se il browser non si a
 
 ### 4. La libreria
 
-Al posto di `<proprietario>` scrivi il nome che vedi nell'indirizzo della pagina GitHub da cui stai scaricando. Il repository è privato: ti serve un invito e devi aver fatto l'accesso a GitHub.
+Al posto di `<proprietario>` scrivi il nome che vedi nell'indirizzo della pagina GitHub del progetto.
 
 ```
 git clone https://github.com/<proprietario>/ecosistema-agenti-ai.git
@@ -163,7 +160,7 @@ Per avere gli agenti in tutte le tue sessioni di Claude Code, senza usare `eco`:
 claude plugin marketplace add <proprietario>/ecosistema-agenti-ai
 ```
 
-Se hai già scaricato la cartella, dal suo interno puoi usare invece `claude plugin marketplace add ./`. Un repository privato richiede che Git sia già collegato al tuo account GitHub su quel computer.
+Se hai già scaricato la cartella, dal suo interno puoi usare invece `claude plugin marketplace add ./`.
 
 **La squadra**, da installare insieme perché il direttore può chiamare solo gli agenti presenti:
 
@@ -220,7 +217,7 @@ La documentazione ufficiale dice che questi ambienti supportano i plugin. **Ness
 | [Estensione VS Code](https://code.claude.com/docs/it/vs-code) | Stesso account di Claude Code. Scrivi `/plugins` nel riquadro dei messaggi. Vede anche i plugin già installati dal terminale |
 | [Plugin JetBrains](https://code.claude.com/docs/it/jetbrains) | Claude Code installato: il plugin lo apre nel terminale dell'editor, quindi valgono gli stessi comandi |
 | [Claude Code sul web](https://code.claude.com/docs/it/claude-code-on-the-web) | Pro, Max, Ultra, Team o Enterprise. I plugin installati sul computer non ci sono: vanno aggiunti all'account da [claude.ai/customize/plugins](https://claude.ai/customize/plugins) |
-| [Cowork](https://claude.com/docs/plugins/overview) | I plugin si aggiungono all'account dalla stessa pagina. Per un repository privato va collegato GitHub; in alternativa si carica lo ZIP della cartella di un agente |
+| [Cowork](https://claude.com/docs/plugins/overview) | I plugin si aggiungono all'account dalla stessa pagina. In alternativa si carica lo ZIP della cartella di un agente |
 
 ## Quanto consuma
 
@@ -282,7 +279,7 @@ Se hai più progetti di note, scrivi nel tuo `CLAUDE.md` quale usare.
 | Claude chiede di accedere o dà errore di accesso | Scrivi `claude`, poi `/login`. `/status` mostra l'account in uso |
 | `eco` segnala un'altra copia dell'agente | L'agente è anche installato dal marketplace: `eco` chiede quale copia usare |
 | Il direttore dice che manca un agente | Avvialo con `eco chat project-director`, che carica tutta la squadra, oppure installa il plugin mancante |
-| `git clone` dice "repository not found" | Controlla l'invito al repository privato e di aver fatto l'accesso a GitHub con l'account invitato |
+| `git clone` dice "repository not found" | Controlla l'indirizzo, in particolare il nome scritto al posto di `<proprietario>` |
 
 ## Aggiornare
 
@@ -300,8 +297,8 @@ Se hai più progetti di note, scrivi nel tuo `CLAUDE.md` quale usare.
 
 - Gli agenti sono fatti per **Claude Code** nel terminale. Per il resto vedi [Modi per usare gli agenti](#modi-per-usare-gli-agenti).
 - La chat di claude.ai in genere ignora gli agenti. Le singole skill (le cartelle dentro `skills/`) si possono caricare come ZIP, se il tuo account lo permette ([guida ufficiale](https://support.claude.com/en/articles/12512180-use-skills-in-claude)); lì non sono state provate.
-- `eco` è provato su Windows. Per macOS e Linux c'è un avvio dedicato, non ancora provato su quei sistemi.
-- Gli agenti sono stati provati in una libreria privata, non in questa copia. Cosa è stato provato e cosa no è scritto nel `test/REPORT.md` di ciascuno.
+- `eco` è provato su Windows e Linux. Per macOS c'è lo stesso avvio di Linux, non ancora provato su quel sistema.
+- Cosa è stato provato di ogni agente, e cosa no, è scritto nel suo `test/REPORT.md`.
 - Gli agenti possono sbagliare: controlla i risultati prima di usarli.
 
 ## Com'è fatta la libreria
@@ -314,3 +311,7 @@ Se hai più progetti di note, scrivi nel tuo `CLAUDE.md` quale usare.
 | `strumenti/` | Il comando `eco`, i suoi test e i modelli |
 | `CATALOGO.md` | Elenco generato con `eco catalogo` |
 | `CLAUDE.md` | Regole per chi modifica la libreria con Claude Code |
+
+## Licenza
+
+[MIT](LICENSE). Progetto indipendente, non affiliato ad Anthropic.

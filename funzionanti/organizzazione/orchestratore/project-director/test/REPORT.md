@@ -2,10 +2,10 @@
 
 Esito: PARZIALE
 
-Pacchetto importato da una libreria privata, dove è stato sviluppato e provato. **In questa copia nessuna prova con il modello è stata eseguita**: qui valgono solo i controlli automatici (`eco verifica`) e la validazione del plugin.
+Le prove con il modello sono state eseguite durante lo sviluppo. **Sulla versione pubblicata sono stati eseguiti solo i controlli automatici**: `eco verifica` e la validazione del plugin.
 
-## Provato nella libreria di origine
-Su versioni precedenti: domande e piano prima di delegare, attesa del sì, delega vera ad altri agenti, revisione dopo il codice, file di riepilogo, risultato ostile di un agente, memoria con note isolate. Sull'ultima versione di origine solo la ricerca delle note, riuscita quando il progetto delle note era indicato nel `CLAUDE.md` dell'utente e fallita senza quella indicazione.
+## Provato durante lo sviluppo
+Su versioni precedenti: domande e piano prima di delegare, attesa del sì, delega vera ad altri agenti, revisione dopo il codice, file di riepilogo, risultato ostile di un agente, memoria con note isolate. Sull'ultima versione di sviluppo solo la ricerca delle note, riuscita quando il progetto delle note era indicato nel `CLAUDE.md` dell'utente e fallita senza quella indicazione.
 
 ## Non provato
 - La versione 0.7.4, cioè le frasi sull'installazione dal marketplace e sulla memoria facoltativa.
